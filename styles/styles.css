@@ -7,8 +7,8 @@
     --button-color: #e1e5f2;
     --text-color: #000000;
     --placeholder-color: rgb(96, 95, 95);
-    --main-bg-color: #011638;
-    --navbar-color: #12245d;
+    --main-bg-color: #000000;
+    --navbar-color: #202020;
 }
 
 /* font faces I was experimenting with. They're located in the styles/fonts dir */
@@ -49,7 +49,7 @@ body {
 }
 
 #search-bar {
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: var(--navbar-color);
     color: white;
     border-radius: var(--border-radius);
     border: none;
@@ -76,6 +76,7 @@ br {
     color: white;
     height: 10px;
 }
+
 #search-btn:hover {
     background-color: #e1e5f2;
     color: black;
@@ -133,10 +134,57 @@ option::disabled {
 .like-button {
     background-color: red;
     color: white;
+    transition: color 0.3s ease-in-out;
+    transition: background-color 0.3s ease-in-out;
 }
 
 .details-button {
-    background-color:rgba(0, 0, 0);
-    color: white;
+    background-color:rgb(255, 255, 255);
+    color: rgb(0, 0, 0);
+    transition: color 0.3s ease-in-out;
+    transition: background-color 0.3s ease-in-out;
 }
 
+.details-button:hover {
+    color: white;
+    background-color: #3b3b3b;
+}
+
+.like-button:hover {
+    color: white;
+    background-color: #b30000;
+}
+
+
+.bg-image {
+    inset: 0;
+    filter: blur(8px);
+    position: absolute;
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+    transform: scale(1.2);
+    transition: filter 0.2s ease-in-out;
+    transition: scale 0.2s ease-in-out;
+}
+
+.card {
+    width: auto;
+    height: auto;
+    transition: transform 0.2s ease-in-out;
+    max-height: 350px;
+    max-width: 700px;
+}
+
+.bg-image {
+    transition: filter 0.2s ease-in-out;
+}
+
+/* hovering over the card should unblur the image and increase the size of the card by a little bit */
+.card:hover {
+    transform: scale(1.05);
+    .bg-image {
+        filter: blur(0px);
+        transform: scale(1.0);
+    }
+}

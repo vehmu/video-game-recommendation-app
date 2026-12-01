@@ -49,8 +49,9 @@ async function displayGames() {
 }
 
     function createGameElement(game) {
+        const bgImage = game.background_image;
         //create one game element
-        const card = $("<div>").addClass("card h-100 border-0");
+        const card = $("<div>").addClass("card border-0 w-100 vh-100 overflow-hidden");
         
         const likeButton = $("<button>").attr("type", "button")
     .addClass("btn like-button")
@@ -72,22 +73,28 @@ async function displayGames() {
     });
 
         const detailsButton = $("<button>").attr("type", "button")
-        .addClass("btn details-button")
+        .addClass("btn btn-lg details-button")
         .text("Details")
         .on("click", () => {
             console.log("details button clicked");
             //TODO: Show modal of image, info, etc   
         }); 
 
-        const buttons = $("<div>").addClass("d-flex gap-3 float-right").append(likeButton, detailsButton);
-        const cardBody = $("<div>").addClass("card-body d-flex flex-column").append(
-            $("<img>").addClass("card-image").attr("src", game.background_image),
-            $("<h3>").addClass("card-title text-black").text(game.name), 
-            $("<p>").addClass("text-grey me-auto").text(game.released.substring(0, 4)),
-            buttons
-        );
+        //like and details buttons
+        const buttons = $("<div>").addClass("d-flex gap-2 align-right position-relative float-right justify-content-right").css("margin-top", "190px").append(likeButton, detailsButton);
 
-        $("<div>").append(card.append(cardBody))
+        //card body: basic info for each game (name, year) and bg image (blurred background image)
+        const bgLayer = $("<div>").addClass("bg-image").css("background-image", `url(${bgImage})`);
+
+        const cardBody = $("<div>").addClass("card-body d-flex flex-column");
+        cardBody.append(
+            $("<h2>").addClass("card-title text-white me-auto").css("background", "black").text(game.name), 
+            $("<p>").addClass("text-white me-auto").css("background", "black").text(game.released.substring(0, 4)),
+            buttons
+        ).css("z-index", "1");
+
+        //separate div that adds both the background
+        $("<div>").append(card.append(bgLayer, cardBody))
         .addClass("col-md-6 col-lg-4")
         .appendTo("#game-list");
     }
