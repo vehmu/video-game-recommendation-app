@@ -36,7 +36,7 @@
     font-family: "JetBrains Mono";
     font-size: small;
     color: var(--text-color);
-    word-spacing: -0.2em;
+    padding: 0.1em 0.1em;
 }
 
 body {
@@ -62,28 +62,51 @@ body {
 }
 
 #search-btn {
+    margin-left: 1em;
     background-color: rgba(0, 0, 0, 0.5);
     border: none;
     color: white;
     text-align: center;
-    margin-left: 0.5em;
     width: 4em;
     height: 3em;
+    transition: background-color 0.3s ease-in-out;
+}
+
+br {
+    color: white;
+    height: 10px;
+}
+#search-btn:hover {
+    background-color: #e1e5f2;
+    color: black;
 }
 
 #platform-filter, #genre-filter {
-    margin-left: 0.5em;
-    width: auto;
+    margin-left: 1em;
     height: 3em;
     background-color: rgba(0, 0, 0, 0.5);
     color: white;
     border-radius: var(--border-radius);
     border: none;
+    border-color: transparent;
     transition: border-color 1s ease-in-out;
+    padding-left: 1em;
+}
+
+#platform-filter:hover, #genre-filter:hover {
+    border-color:rgb(96, 95, 95);
+}
+
+.nav-item {
+    transition: color 0.3s ease-in-out;
+}
+
+.nav-item:hover {
+    color: black;    
 }
 
 option {
-    color: white;
+    color: rgb(17, 17, 17);
 }
 
 option::disabled {
@@ -93,23 +116,27 @@ option::disabled {
 .genre-option, .platform-option {
     font-size: x-small;
     white-space: normal;
-    color: white;
+    color: rgba(0, 0, 0, 0.5);
 }
 
-.dropdown-item:hover {
+.genre-option:hover {
     background-color: rgba(105, 104, 104, 0.2);
     color: var(--text-color);
     
 }
 
-#filter-btn  {
-    background-color: var(--button-color);
-    font-size: small;
-    align-items: center;
-    color: var(--text-color);
+.buttons {
+    gap: 2;
+    display: block;
 }
 
-#search-filter:hover {
-    border-color: white;
+.like-button {
+    background-color: red;
+    color: white;
+}
+
+.details-button {
+    background-color:rgba(0, 0, 0);
+    color: white;
 }
 

@@ -4,7 +4,7 @@ $(function () {
     let query = "";
     let genreFilter = "";
     let platformFilter = "";
-    let gameFound = false;
+    let games = [];
     console.log(query + " " + genreFilter + " " + platformFilter);
     $.fx.off = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -23,11 +23,43 @@ $(function () {
 
     async function displayGames() {
         //apply game elements based on results from search, gets the games, then creates elements based off of each game
-        
+        games.forEach((game) => {
+            console.log(game.name);
+            createGameElement(game);
+        });
     }
 
-    function createElementForGrid() {
+    function createGameElement(game) {
         //create one game element
+        const card = $("<div>").addClass("card h-100 border-0");
+        
+        const likeButton = $("<button>").attr("type", "button")
+        .addClass("btn like-button")
+        .text("❤")
+        .on("click", () => {
+            console.log("Liked button clicked")
+            //TODO: add to library implementation; use localstorage to store liked games
+        });
+
+        const detailsButton = $("<button>").attr("type", "button")
+        .addClass("btn details-button")
+        .text("Details")
+        .on("click", () => {
+            console.log("details button clicked");
+            //TODO: Show modal of image, info, etc   
+        }); 
+
+        const buttons = $("<div>").addClass("d-flex gap-3 float-right").append(likeButton, detailsButton);
+        const cardBody = $("<div>").addClass("card-body d-flex flex-column").append(
+            $("<img>").addClass("card-image").attr("src", game.background_image),
+            $("<h3>").addClass("card-title text-black").text(game.name), 
+            $("<p>").addClass("text-grey me-auto").text(game.released.substring(0, 4)),
+            buttons
+        );
+
+        $("<div>").append(card.append(cardBody))
+        .addClass("col-md-6 col-lg-4")
+        .appendTo("#game-list");
     }
 
     //gets all platforms available from the API to put as options for platforms to hard code in later
@@ -67,8 +99,7 @@ $(function () {
     //fetches games from the API. sets the url based on what the user put down and then fetches it.
     //it searches the first 3 pages of results where it then prints the games that have a metacritic rating to the console (so far)
     //TODO: make a game element (grid element and possibly modal?) with picture, title, add to library button, etc.
-    async function getGames(query) {
-        let games = [];
+    async function getGames(query, genreFilter, platformFilter) {
         let url = "";
         
         //various if statements to update url to fetch
@@ -98,6 +129,7 @@ $(function () {
 
         //if the url; i.e. if the input box or filters are empty, then return
         if (!url) {
+            statusEl.text("Couldn't load games, none of the fields were filled out...");
             return;
         }
 
@@ -134,6 +166,7 @@ $(function () {
 
         console.log(games);
         statusEl.text("Successfully loaded games!");
+        displayGames();
     }
 
     $("#filter-btn").on("click", function() {
@@ -155,6 +188,8 @@ $(function () {
         if(!(genreFilter === "" )) { console.log("Genre filter: " + genreFilter); }
         if(platformFilter === "" && genreFilter === "") { console.log("No filters were selected"); }
 
+        gameListEL.empty().show();
+        games = [];
         statusEl.text("Loading games...");
 
         //resets filter elements so user can select them again.
@@ -162,7 +197,7 @@ $(function () {
         platformFilterEl.val("");
 
         //gets the games based on the query
-        getGames(query);
+        getGames(query, genreFilter, platformFilter);
         
     });
 
@@ -176,7 +211,6 @@ $(function () {
         genreFilter = $(this).val().trim().toLowerCase().replaceAll(" ", "");
     });
 
-    //getGames("");
-    //getGenres();
-    //getPlatforms();
+    //loads pc games first
+    getGames("", "", "4");
 });
