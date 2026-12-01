@@ -5,6 +5,7 @@ $(function () {
     let genreFilter = "";
     let platformFilter = "";
     let games = [];
+    let likedGames = JSON.parse(localStorage.getItem("likedGames")) || [];
     console.log(query + " " + genreFilter + " " + platformFilter);
     $.fx.off = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -21,13 +22,31 @@ $(function () {
     genreFilterEl.val("");
     platformFilterEl.val("");
 
-    async function displayGames() {
-        //apply game elements based on results from search, gets the games, then creates elements based off of each game
-        games.forEach((game) => {
-            console.log(game.name);
-            createGameElement(game);
-        });
+    function displayLikedGames() {
+    $("#liked-games").empty();
+
+    likedGames.forEach((game) => {
+        $("<li>").addClass("list-group-item")
+            .text(game.name)
+            .appendTo("#liked-games");
+    });
+
+    if (likedGames.length === 0) {
+        $("<li>").addClass("list-group-item")
+            .text("No liked games yet.")
+            .appendTo("#liked-games");
     }
+}
+async function displayGames() {
+    displayLikedGames();
+
+    games.forEach((game) => {
+        console.log(game.name);
+        createGameElement(game);
+    });
+
+    $("#profile").show();
+}
 
     function createGameElement(game) {
         const bgImage = game.background_image;
@@ -35,12 +54,23 @@ $(function () {
         const card = $("<div>").addClass("card border-0 w-100 vh-100 overflow-hidden");
         
         const likeButton = $("<button>").attr("type", "button")
-        .addClass("btn btn-lg like-button")
-        .text("❤")
-        .on("click", () => {
-            console.log("Liked button clicked")
-            //TODO: add to library implementation; use localstorage to store liked games
-        });
+    .addClass("btn like-button")
+    .text(likedGames.some((g) => g.id === game.id) ? "❤" : "♡")
+    .on("click", () => {
+
+        let index = likedGames.findIndex((g) => g.id === game.id);
+
+        if (index === -1) {
+            likedGames.push(game);
+            likeButton.text("❤");
+        } else {
+            likedGames.splice(index, 1);
+            likeButton.text("♡");
+        }
+
+        localStorage.setItem("likedGames", JSON.stringify(likedGames));
+        displayLikedGames();
+    });
 
         const detailsButton = $("<button>").attr("type", "button")
         .addClass("btn btn-lg details-button")
@@ -198,6 +228,7 @@ $(function () {
         gameListEL.empty().show();
         games = [];
         statusEl.text("Loading games...");
+        $("#profile").hide();
 
         //resets filter elements so user can select them again.
         genreFilterEl.val("");
@@ -217,6 +248,7 @@ $(function () {
         //console.log($(this).val());
         genreFilter = $(this).val().trim().toLowerCase().replaceAll(" ", "");
     });
+
 
     //loads pc games first
     getGames("", "", "4");
