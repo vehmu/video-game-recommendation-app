@@ -1,62 +1,70 @@
 import { API_KEY } from './config.js'; //PUT API KEY IN THIS CONFIG FILE.
+import { changeModalInfo } from './modal.js';
+
+let games = [];
 
 $(function () {
+    $.fx.off = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    //createModalEl(); //creates modal element
+    const API_URL = "https://rawg.io/api/games?";
+
+    $.fx.off = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     let query = "";
     let genreFilter = "";
     let platformFilter = "";
-    let games = [];
     let likedGames = JSON.parse(localStorage.getItem("likedGames")) || [];
-    console.log(query + " " + genreFilter + " " + platformFilter);
-    $.fx.off = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const API_URL = "https://rawg.io/api/games?";
-
+    let detailsButtonIndex = 0;
+    let genreText = "";
+    let platformText = "";
+    let queryText = "";
+    
     //elements
     const statusEl = $("#status-text");
     const gameListEL = $("#game-list");
     const genreFilterEl = $("#genre-filter");
     const platformFilterEl = $("#platform-filter");
     const searchBar = $("#search-bar");
-
+    
     searchBar.val("");
     genreFilterEl.val("");
     platformFilterEl.val("");
 
     function displayLikedGames() {
-    $("#liked-games").empty();
+        $("#liked-games").empty();
 
-    likedGames.forEach((game) => {
-        $("<li>").addClass("list-group-item")
-            .text(game.name)
-            .appendTo("#liked-games");
-    });
+        likedGames.forEach((game) => {
+            $("<li>").addClass("list-group-item")
+                .text(game.name)
+                .appendTo("#liked-games");
+        });
 
-    if (likedGames.length === 0) {
-        $("<li>").addClass("list-group-item")
-            .text("No liked games yet.")
-            .appendTo("#liked-games");
+        if (likedGames.length === 0) {
+            $("<li>").addClass("list-group-item")
+                .text("No liked games yet.")
+                .appendTo("#liked-games");
+        }
     }
-}
-async function displayGames() {
-    displayLikedGames();
 
-    games.forEach((game) => {
-        console.log(game.name);
-        createGameElement(game);
-    });
+    async function displayGames() {
+        displayLikedGames();
 
-    $("#profile").show();
-}
+        games.forEach((game, index) => {
+            createGameElement(game, index);
+        });
 
-    function createGameElement(game) {
+        $("#profile").show();
+    }
+
+    function createGameElement(game, index) {
         const bgImage = game.background_image;
         //create one game element
         const card = $("<div>").addClass("card border-0 w-100 vh-100 overflow-hidden");
         
         const likeButton = $("<button>").attr("type", "button")
-    .addClass("btn like-button")
-    .text(likedGames.some((g) => g.id === game.id) ? "❤" : "♡")
-    .on("click", () => {
+        .addClass("btn like-button")
+        .text(likedGames.some((g) => g.id === game.id) ? "❤" : "♡")
+        .on("click", () => {
 
         let index = likedGames.findIndex((g) => g.id === game.id);
 
@@ -72,16 +80,22 @@ async function displayGames() {
         displayLikedGames();
     });
 
+        //uses data("index") to keep track of what game info to display in the modal that shows up once the details button is pressed.
         const detailsButton = $("<button>").attr("type", "button")
-        .addClass("btn btn-lg details-button")
-        .text("Details")
-        .on("click", () => {
-            console.log("details button clicked");
-            //TODO: Show modal of image, info, etc   
+        .addClass("btn btn-lg details-button").attr("data-bs-toggle", "modal").attr("data-bs-target", "#modal")
+        .text("Details").data("index", detailsButtonIndex)
+        .on("click", function() {
+            $(this).toggleClass("pressed"); //allows you to find the index the game, to access contents later
+            if($(this).hasClass("pressed")) {
+                const currentGame = games[$(this).data("index")];
+                changeModalInfo($(this), currentGame);
+            }
         }); 
 
+        detailsButtonIndex++;
+
         //like and details buttons
-        const buttons = $("<div>").addClass("d-flex gap-2 align-right position-relative float-right justify-content-right").css("margin-top", "190px").append(likeButton, detailsButton);
+        const buttons = $("<div>").addClass("d-flex gap-2 align-right position-relative float-right justify-content-right buttons").css("margin-top", "190px").append(likeButton, detailsButton);
 
         //card body: basic info for each game (name, year) and bg image (blurred background image)
         const bgLayer = $("<div>").addClass("bg-image").css("background-image", `url(${bgImage})`);
@@ -93,10 +107,10 @@ async function displayGames() {
             buttons
         ).css("z-index", "1");
 
-        //separate div that adds both the background
+        //separate div that adds both the background and card body
         $("<div>").append(card.append(bgLayer, cardBody))
-        .addClass("col-md-6 col-lg-4")
-        .appendTo("#game-list");
+        .addClass("col-md-6 col-lg-4 game").hide()
+        .appendTo("#game-list").delay(index * 200).fadeIn();
     }
 
     //gets all platforms available from the API to put as options for platforms to hard code in later
@@ -135,33 +149,43 @@ async function displayGames() {
 
     //fetches games from the API. sets the url based on what the user put down and then fetches it.
     //it searches the first 3 pages of results where it then prints the games that have a metacritic rating to the console (so far)
-    //TODO: make a game element (grid element and possibly modal?) with picture, title, add to library button, etc.
     async function getGames(query, genreFilter, platformFilter) {
+        detailsButtonIndex = 0;
+        
         let url = "";
         
         //various if statements to update url to fetch
         if(!(query === "")) {
             url = API_URL + "key=" + API_KEY + "&search=" + query + "&page_size=40";
+            statusEl.text(`Searching for ${queryText}...`);
         } 
         
         if (!(platformFilter === "")) {
             url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter;
+            statusEl.text(`Searching for ${platformText} games...`);
         } 
 
         if(!(genreFilter === "")) {
             url = API_URL + "key=" + API_KEY + "&genres=" + genreFilter;
+            statusEl.text(`Searching for ${genreText} games...`);
         }
         
         if (!(query === "") && !(platformFilter === "")) {
             url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter + "&search=" + query;
+            statusEl.text(`Searching for ${query} and ${platformText} games...`);
         }
 
         if (!(query === "") && !(genreFilter === "")) {
             url = API_URL + "key=" + API_KEY + "&genres=" + genreFilter + "&search=" + query;
+            statusEl.text(`Searching for ${query} and ${genreText} games...`);
         }
         
         if (!(genreFilter === "") && !(platformFilter === "")) {
             url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter + "&genres=" + genreFilter;
+        }
+
+        if((query === "") && (genreFilter === "") && (platformFilter === "")) {
+            statusEl.text(`Searching for default or preferences...`);
         }
 
         //if the url; i.e. if the input box or filters are empty, then return
@@ -174,7 +198,7 @@ async function displayGames() {
 
         try {
             let i = 0;
-            const numPagesToSearch = 3;
+            const numPagesToSearch = 4;
             
             while(i < numPagesToSearch) {
                 const response = await fetch(url); //fetches url based on what user put down
@@ -203,6 +227,15 @@ async function displayGames() {
 
         console.log(games);
         statusEl.text("Successfully loaded games!");
+
+        //reset these
+        genreText = "";
+        platformText = "";
+        platformFilter = "";
+        genreFilter = "";
+        query="";
+        queryText = "";
+
         displayGames();
     }
 
@@ -217,6 +250,7 @@ async function displayGames() {
             query = "";
             console.log("No query in input box");
         } else {
+            queryText = searchBar.val();
             query = searchBar.val().trim().toLowerCase().replaceAll(" ", "%");
             console.log(query);
         }
@@ -240,16 +274,16 @@ async function displayGames() {
     });
 
     platformFilterEl.on("click", ".platform-option", function() {
-        //console.log($(this).val());
         platformFilter = $(this).val().trim().toLowerCase().replaceAll(" ", "");
+        platformText = $(this)[0].textContent;
+        console.log(platformText);
     })
 
     genreFilterEl.on("click", ".genre-option", function () {
-        //console.log($(this).val());
         genreFilter = $(this).val().trim().toLowerCase().replaceAll(" ", "");
+        genreText = $(this)[0].textContent;
     });
 
-
-    //loads pc games first
+    //loads pc games first, if player preferences haven't been set yet. if so, then search for what the user prefers.
     getGames("", "", "4");
 });
