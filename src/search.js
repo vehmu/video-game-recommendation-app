@@ -62,17 +62,17 @@ $(function () {
         
         const likeButton = $("<button>").attr("type", "button")
         .addClass("btn like-button")
-        .text(likedGames.some((g) => g.id === game.id) ? "❤" : "♡")
+        .text(likedGames.some((g) => g.id === game.id) ? "Remove from Library" : "Add to Library")
         .on("click", () => {
 
         let index = likedGames.findIndex((g) => g.id === game.id);
 
         if (index === -1) {
             likedGames.push(game);
-            likeButton.text("❤");
+            likeButton.text("Remove from Library");
         } else {
             likedGames.splice(index, 1);
-            likeButton.text("♡");
+            likeButton.text("Add to Library");
         }
 
         localStorage.setItem("likedGames", JSON.stringify(likedGames));
@@ -94,15 +94,15 @@ $(function () {
         detailsButtonIndex++;
 
         //like and details buttons
-        const buttons = $("<div>").addClass("d-flex gap-2 align-right position-relative float-right justify-content-right buttons").css("margin-top", "190px").append(likeButton, detailsButton);
+        const buttons = $("<div>").addClass("d-flex gap-2 align-right position-absolute float-right justify-content-right buttons").css("right", "0").css("bottom", "0").css("padding", "1.5em").append(detailsButton, likeButton);
 
         //card body: basic info for each game (name, year) and bg image (blurred background image)
         const bgLayer = $("<div>").addClass("bg-image").css("background-image", `url(${bgImage})`);
 
         const cardBody = $("<div>").addClass("card-body d-flex flex-column");
         cardBody.append(
-            $("<h2>").addClass("card-title text-white me-auto").css("background", "black").text(game.name), 
-            $("<p>").addClass("text-white me-auto").css("background", "black").text(game.released.substring(0, 4)),
+            $("<h2>").addClass("card-title text-white me-auto fw-bold ").css("background", "black").text(game.name), 
+            $("<h5>").addClass("text-white me-auto").css("background", "black").text(game.released.substring(0, 4)),
             buttons
         ).css("z-index", "1");
 

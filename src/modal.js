@@ -69,7 +69,7 @@ export function changeModalInfo(button, currentGame) {
 
 
     //add information to the modal based on the game selected
-    $(".modal-title").text(currentGame.name);
+    $(".modal-title").text(currentGame.name + ` (${currentGame.released.substring(0,4)})`);
     $(".modal-body").append($("<div>").addClass("modal-text").text("Genres: " + genresText.substring(0, genresText.length - 2)));
     $(".modal-body").append($("<div>").addClass("modal-text").text("Platforms: " + platformText.substring(0, platformText.length - 2)));
     $(".modal-body").append($("<div>").addClass("modal-text").text("Stores: " + storesText.substring(0, storesText.length - 2)));

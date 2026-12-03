@@ -7,5 +7,4 @@ $(function() {
     function createProfileEl() {
 
     }
-    
 });
