@@ -47,12 +47,11 @@ $(function () {
     }
 
     async function displayGames() {
-        displayLikedGames();
-
         games.forEach((game, index) => {
             createGameElement(game, index);
         });
 
+        displayLikedGames();
         $("#profile").show();
     }
 
@@ -172,12 +171,12 @@ $(function () {
         
         if (!(query === "") && !(platformFilter === "")) {
             url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter + "&search=" + query;
-            statusEl.text(`Searching for ${query} and ${platformText} games...`);
+            statusEl.text(`Searching for ${queryText} and ${platformText} games...`);
         }
 
         if (!(query === "") && !(genreFilter === "")) {
             url = API_URL + "key=" + API_KEY + "&genres=" + genreFilter + "&search=" + query;
-            statusEl.text(`Searching for ${query} and ${genreText} games...`);
+            statusEl.text(`Searching for ${queryText} and ${genreText} games...`);
         }
         
         if (!(genreFilter === "") && !(platformFilter === "")) {
@@ -198,13 +197,13 @@ $(function () {
 
         try {
             let i = 0;
-            const numPagesToSearch = 4;
+            const numPagesToSearch = 3;
             
             while(i < numPagesToSearch) {
                 const response = await fetch(url); //fetches url based on what user put down
                 
                 if (!response.ok) {
-                    throw new Error(response);
+                    throw new Error(response.status);
                 }     
 
                 const search = await response.json();
@@ -222,7 +221,9 @@ $(function () {
             }
             
         } catch (error) {
-            console.log(error.message);
+            console.log("Couldn't load full search query: Server responded with " + error.message);
+            statusEl.text("Couldn't load full search query: Server responded with " + error.message + " error");
+            return;
         }
 
         console.log(games);

@@ -155,7 +155,6 @@ option::disabled {
     background-color: #b30000;
 }
 
-
 .bg-image {
     inset: 0;
     filter: blur(8px);
@@ -174,6 +173,11 @@ option::disabled {
     transition: transform 0.2s ease-in-out;
     max-height: 350px;
     max-width: 700px;
+}
+
+.modal-text {
+    font-size: 20px;
+    tab-size: 4;
 }
 
 .bg-image {
