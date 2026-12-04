@@ -34,7 +34,8 @@
 
 * {
     font-family: "JetBrains Mono";
-    font-size: small;
+    font-size: large;
+    word-spacing: 1;
     color: var(--text-color);
     padding: 0.1em 0.1em;
 }
@@ -155,10 +156,9 @@ option::disabled {
     background-color: #b30000;
 }
 
-
 .bg-image {
     inset: 0;
-    filter: blur(8px);
+    filter: blur(4px);
     position: absolute;
     background-size: cover;
     background-position: center;
@@ -176,6 +176,20 @@ option::disabled {
     max-width: 700px;
 }
 
+.modal-text {
+    font-size: 20px;
+    tab-size: 4;
+    display: flex;
+    align-items: right;
+    justify-content: right;
+}
+
+.modal-open .modal-backdrop {
+    backdrop-filter: blur(5px);
+    background-color: rgba(0, 0, 0, 0.5);
+    opacity: 1;
+}
+
 .bg-image {
     transition: filter 0.2s ease-in-out;
 }
@@ -187,4 +201,14 @@ option::disabled {
         filter: blur(0px);
         transform: scale(1.0);
     }
+}
+
+a {
+    border-radius: var(--border-radius);
+    color: white;
+}
+a:hover {
+    border-radius: var(--border-radius);
+    background-color: rgba(255, 255, 255, 0.1);
+    text-emphasis-color: black;
 }
