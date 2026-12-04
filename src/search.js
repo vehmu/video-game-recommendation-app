@@ -245,7 +245,8 @@ $(function () {
         } else {
             statusEl.text("Successfully loaded games!");
         }
-        
+
+        displayGames();
 
         //reset these
         genreText = "";
@@ -254,8 +255,6 @@ $(function () {
         genreFilter = "";
         query="";
         queryText = "";
-
-        displayGames();
     }
 
     $("#filter-btn").on("click", function() {
