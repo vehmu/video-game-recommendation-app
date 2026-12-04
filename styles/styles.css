@@ -7,8 +7,8 @@
     --button-color: #e1e5f2;
     --text-color: #000000;
     --placeholder-color: rgb(96, 95, 95);
-    --main-bg-color: #000000;
-    --navbar-color: #202020;
+    --main-bg-color: #ffffff;
+    --navbar-color: black;
 }
 
 /* font faces I was experimenting with. They're located in the styles/fonts dir */
@@ -50,8 +50,8 @@ body {
 }
 
 #search-bar {
-    background-color: var(--navbar-color);
-    color: white;
+    background-color: lightgrey;
+    color: black;
     border-radius: var(--border-radius);
     border: none;
     margin-right: 0.5em;
@@ -64,7 +64,7 @@ body {
 
 #search-btn {
     margin-left: 1em;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: black;
     border: none;
     color: white;
     text-align: center;
@@ -86,7 +86,7 @@ br {
 #platform-filter, #genre-filter {
     margin-left: 1em;
     height: 3em;
-    background-color: rgba(0, 0, 0, 0.5);
+    background-color: lightgrey;
     color: white;
     border-radius: var(--border-radius);
     border: none;
