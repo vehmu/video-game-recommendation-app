@@ -38,17 +38,73 @@
 export function changeModalInfo(button, currentGame) {
     $(".modal-body").empty(); //clears it of any elements before doing so.
     button.toggleClass("pressed");
-    const genres = currentGame.genres;
-    const platforms = currentGame.parent_platforms;
-    const stores = currentGame.stores;
-    const metacriticRating = Number(currentGame.metacritic);
-    const rating = Number(currentGame.rating);
-    const ratingCount = Number(currentGame.reviews_count)
+    
+    //variables
+    let genres; 
+    let stores;
+    let platforms;
+    let rating;
+    let ratingCount;
     let genresText = "";
     let platformText = "";
     let storesText = "";
     let esrbRatingText = "";
+    let metacriticRating;
+
+    //genres
+    if (currentGame.genres) {
+        genres = currentGame.genres;
+    } else {
+        genres = null;
+        genresText = "No genres listed";
+    }
     
+    //platforms
+    if (currentGame.platforms) {
+        platforms = currentGame.parent_platforms;
+    } else {
+        platforms = null;
+        platformText = "No platforms listed";
+    }
+    
+    //stores
+    if(currentGame.stores) {
+        stores = currentGame.stores;
+    } else {
+        stores = null;
+        storesText = "No stores listed";
+    }
+
+
+    //rating from users
+    if (currentGame.rating) {
+        rating = Number(currentGame.rating);
+    } else {
+        rating = "No rating listed";
+    }
+
+    //metacritic rating
+    //we have this here since we are guaranteed to have a metacritic rating based on our app but just in case this is checked
+    if(currentGame.metacritic) {
+        metacriticRating = Number(currentGame.metacritic)
+    } else {
+        metacriticRating = "No metacritic rating listed";
+    }
+
+
+    //review counts
+    if(currentGame.reviews_count) {
+        ratingCount = Number(currentGame.reviews_count)
+    } else {
+        ratingCount = "Reviews not listed";
+    }
+
+    //esrb_rating
+    if(currentGame.esrb_rating) {
+        esrbRatingText = currentGame.esrb_rating.name;
+    }
+
+    //checks through if it has platforms, genres, and stores and adds them to their respective text variables
     if(platforms) {
         for(let i = 0; i < platforms.length; i++) {
             platformText += platforms[i].platform.name + ", ";
@@ -75,5 +131,5 @@ export function changeModalInfo(button, currentGame) {
     $(".modal-body").append($("<div>").addClass("modal-text").text("Stores: " + storesText.substring(0, storesText.length - 2)));
     $(".modal-body").append($("<div>").addClass("modal-text").text("Metacritic Rating: " + metacriticRating + " / 100"));
     $(".modal-body").append($("<div>").addClass("modal-text").text("Overall Rating: " + rating + " / 5 out of " + ratingCount + " reviews"));
-    console.log(currentGame.title);
+    $(".modal-body").append($("<div>").addClass("modal-text").text("ESRB Rating: " + esrbRatingText));
 }

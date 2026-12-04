@@ -57,9 +57,16 @@ $(function () {
 
     function createGameElement(game, index) {
         const bgImage = game.background_image;
+        let gameReleasedDate = "";
         //create one game element
         const card = $("<div>").addClass("card border-0 w-100 vh-100 overflow-hidden");
-        
+
+        if (game.released) {
+            gameReleasedDate = game.released.substring(0, 4);
+        } else {
+            gameReleasedDate = "No Released Date";
+        }
+
         const likeButton = $("<button>").attr("type", "button")
         .addClass("btn like-button")
         .text(likedGames.some((g) => g.id === game.id) ? "Remove from Library" : "Add to Library")
@@ -102,14 +109,14 @@ $(function () {
         const cardBody = $("<div>").addClass("card-body d-flex flex-column");
         cardBody.append(
             $("<h2>").addClass("card-title text-white me-auto fw-bold ").css("background", "black").text(game.name), 
-            $("<h5>").addClass("text-white me-auto").css("background", "black").text(game.released.substring(0, 4)),
+            $("<h5>").addClass("text-white me-auto").css("background", "black").text(gameReleasedDate),
             buttons
         ).css("z-index", "1");
 
         //separate div that adds both the background and card body
         $("<div>").append(card.append(bgLayer, cardBody))
         .addClass("col-md-6 col-lg-4 game").hide()
-        .appendTo("#game-list").delay(index * 200).fadeIn();
+        .appendTo("#game-list").delay(index * 100).fadeIn();
     }
 
     //gets all platforms available from the API to put as options for platforms to hard code in later
@@ -197,7 +204,7 @@ $(function () {
 
         try {
             let i = 0;
-            const numPagesToSearch = 3;
+            const numPagesToSearch = 4;
             
             while(i < numPagesToSearch) {
                 const response = await fetch(url); //fetches url based on what user put down
@@ -211,13 +218,18 @@ $(function () {
 
                 //filters out games in the search results that don't have a metacritic rating
                 for (let i = 0; i < results.length; i++) {
-                    if(results[i].metacritic != null) {
+                    if(results[i].metacritic) {
                         games.push(results[i]);
                     } 
                 }
                 
-                url = search.next; //goes to the next url 
-                i++;
+                if (search.next) {
+                    url = search.next; //goes to the next url 
+                    i++;
+                } else {
+                    break;
+                }
+                
             }
             
         } catch (error) {
@@ -227,7 +239,13 @@ $(function () {
         }
 
         console.log(games);
-        statusEl.text("Successfully loaded games!");
+
+        if(games.length == 0) {
+            statusEl.text("Couldn't find " + queryText + " based on query. Might not have metacritic rating");
+        } else {
+            statusEl.text("Successfully loaded games!");
+        }
+        
 
         //reset these
         genreText = "";
