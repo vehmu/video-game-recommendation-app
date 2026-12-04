@@ -14,7 +14,7 @@ We used the RAWG API, which stores informaton for 900,000 video games.
 Their API Docs: https://rawg.io/apidocs 
 
 ## Usage
-In the "src/" directory, create a "config.js" file with your API key inside there in the following way
+In the "src/" directory, create a "config.js" file with your API key inside a const variable:
 
 ```
 export const API_KEY = {your api key as a String};
