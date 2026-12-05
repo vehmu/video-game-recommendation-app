@@ -212,3 +212,19 @@ a:hover {
     background-color: rgba(255, 255, 255, 0.1);
     text-emphasis-color: black;
 }
+
+.answer {
+    color: rgb(17, 3, 105);
+}
+
+.about-text {
+    color: rgb(17, 3, 105);
+}
+
+.api-text {
+    color: rgb(17, 3, 105);
+}
+
+.explore-text {
+    color: rgb(17, 3, 105);
+}
