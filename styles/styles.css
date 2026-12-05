@@ -266,7 +266,7 @@ a:hover {
 }
 
 .form-group {
-    margin-top: 20px;
+    margin-top: 30px;
 }
 
 .container {
@@ -274,11 +274,4 @@ a:hover {
     scale: 0.9;
     border-radius: 10px;
     max-width: 1000px;
-}
-
-.status-container {
-    margin-top: 30px;
-    background-color: rgb(19, 144, 0);
-    border-radius: 10px;
-    max-width: 50%;
 }
