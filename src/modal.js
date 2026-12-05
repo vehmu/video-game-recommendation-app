@@ -102,6 +102,8 @@ export function changeModalInfo(button, currentGame) {
     //esrb_rating
     if(currentGame.esrb_rating) {
         esrbRatingText = currentGame.esrb_rating.name;
+    } else {
+        esrbRatingText = "Rating not listed"
     }
 
     //checks through if it has platforms, genres, and stores and adds them to their respective text variables
