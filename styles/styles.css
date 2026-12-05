@@ -213,6 +213,21 @@ a:hover {
     text-emphasis-color: black;
 }
 
+.answer {
+    color: rgb(17, 3, 105);
+}
+
+.about-text {
+    color: rgb(17, 3, 105);
+}
+
+.api-text {
+    color: rgb(17, 3, 105);
+}
+
+.explore-text {
+    color: rgb(17, 3, 105);
+}
 .home-header {
     display: flex;
     align-items: center;
