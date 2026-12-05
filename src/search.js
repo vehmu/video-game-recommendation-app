@@ -1,6 +1,7 @@
 import { API_KEY } from './config.js'; //PUT API KEY IN THIS CONFIG FILE.
 import { changeModalInfo } from './modal.js';
 
+
 let games = [];
 
 $(function () {
