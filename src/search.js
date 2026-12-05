@@ -135,6 +135,24 @@ $(function () {
             console.error(error.message);
         }  
     }
+
+    //gets all of the stores in a set to hardcode in later
+    async function getStores() {
+        try {
+            const response = await fetch("https://rawg.io/api/" + "stores?key=" + API_KEY);
+            if(!response.ok) { throw new Error(response.status); }
+
+            const data = await response.json();
+            const results = data.results;
+
+            results.forEach((platform) => {
+                console.log(platform);
+            });
+        } catch (error) {
+            console.error(error.message);
+        }  
+    }
+
     //gets all genres available from the API to put as options to hard code in later
     async function getGenres() {
         try {
@@ -257,6 +275,10 @@ $(function () {
         queryText = "";
     }
 
+    function getPlayerPreferences() {
+        
+    }
+
     $("#filter-btn").on("click", function() {
         console.log($("#filter").val().trim().toLowerCase());
     });
@@ -304,4 +326,5 @@ $(function () {
 
     //loads pc games first, if player preferences haven't been set yet. if so, then search for what the user prefers.
     getGames("", "", "4");
+    getStores();
 });

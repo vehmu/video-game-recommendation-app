@@ -44,26 +44,132 @@
         </div>
     </nav>
 
-    <h1 class="fs-1 text-center text-black mt-5">Game Central</h1>
+    <h1 class="home-header">[Game Central]</h1>
 
-    <!-- Modal -->
-    <div class="modal fade" id="modal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
-        <div class="modal-dialog modal-dialog-centered modal-xl">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h1 class="modal-title" id="exampleModalLabel">Modal title</h1>
+
+
+    <h1 class="desc-text">A hub to get game recommendations and keep track of your favorites.</h1>
+    <div class="home-buttons mt-4">
+        <button type="button" class="btn bg-black text-white" id="home-search-button"
+            onclick="window.open('./search.html', '_self')">Search for Games</button>
+        <button class="btn bg-danger text-white" id="home-setup-button">Set up Profile</button>
+    </div>
+
+    <div class="container mt-2" id="form">
+        <h1 class="mt-4 desc-text" style="font-size: 50px;">Let's set up your profile!</h1>
+        <div class="home-form">
+
+            <!-- form -->
+            <form style="width: 95%;">
+                <div class="form-group">
+                    <label for="exampleFormControlInput1">What is your name?</label>
+                    <input type="text" class="form-control" id="name" placeholder="Enter name here...">
                 </div>
-                <div class="modal-body h1"> </div>
-                <div class="modal-footer">
-                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+
+                <div class="form-group">
+                    <label for="exampleFormControlInput1">What is your email address?</label>
+                    <input type="email" class="form-control" id="email" placeholder="Enter email address here...">
                 </div>
-            </div>
+
+                <div class="form-group">
+                    <label for="exampleFormControlSelect1">What platforms do you use? [Hold CTRL on Windows or "Command"
+                        on Mac to select multiple options]</label>
+                    <select name="Filers" multiple aria-placeholder="Filters" id="platform-select">
+                        <option value="4">PC/Windows</option>
+                        <option value="187">PS5</option>
+                        <option value="18">PS4</option>
+                        <option value="1">Xbox One</option>
+                        <option value="186">Xbox Series S/X</option>
+                        <option value="7">Nintendo Switch</option>
+                        <option value="3">iOS</option>
+                        <option value="21">Android</option>
+                        <option value="8">3DS</option>
+                        <option value="9">DS</option>
+                        <option value="13">DSi</option>
+                        <option value="5">MacOS</option>
+                        <option value="6">Linux</option>
+                        <option value="14">Xbox 360</option>
+                        <option value="80">Xbox</option>
+                        <option value="16">PS3</option>
+                        <option value="15">PS2</option>
+                        <option value="27">PS1</option>
+                        <option value="19">PS Vita</option>
+                        <option value="17">PSP</option>
+                        <option value="10">WiiU</option>
+                        <option value="11">Wii</option>w
+                        <option value="105">GameCube</option>
+                        <option value="83">N64</option>
+                        <option value="24">Game Boy Advance</option>
+                        <option value="43">Game Boy Color</option>
+                        <option value="26">Game Boy</option>
+                        <option value="79">SNES</option>
+                        <option value="49">NES</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleFormControlSelect1">What genres do you like playing the most? [Hold CTRL on
+                        Windows or "Command"
+                        on Mac to select multiple options]</label>
+                    <div class="dropdown">
+                        <select name="Filters" multiple aria-placeholder="Filters" id="genre-select">
+                            <option value="4">Action</option>
+                            <option value="51">Indie</option>
+                            <option value="3"">Adventure</option>
+                            <option value=" 5">RPG</option>
+                            <option value="10">Strategy</option>
+                            <option value="2">Shooter</option>
+                            <option value="40">Casual</option>
+                            <option value="14">Simulation</option>
+                            <option value="7">Puzzle</option>
+                            <option value="11">Arcade</option>
+                            <option value="83">Platformer</option>
+                            <option value="59">Massively Multiplayer</option>
+                            <option value="1">Racing</option>
+                            <option value="15">Sports</option>
+                            <option value="6">Fighting</option>
+                            <option value="19">Family</option>
+                            <option value="28">Board Games</option>
+                            <option value="17">Card</option>
+                            <option value="34">Educational</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleFormControlSelect1">What stores do you use to get your games?</label>
+                    <div class="dropdown">
+                        <select name="Filters" multiple aria-placeholder="Filters" id="store-select">
+                            <option value="1">Steam</option>
+                            <option value="3">PlayStation Store</option>
+                            <option value="2"">Xbox Store</option>
+                            <option value=" 4">App Store (iOS)</option>
+                            <option value="5">GOG</option>
+                            <option value="6">Nintendo Store</option>
+                            <option value="7">Xbox 360 Store</option>
+                            <option value="8">Google Play</option>
+                            <option value="9">Itch.io</option>
+                            <option value="11">Epic Games</option>
+                        </select>
+                    </div>
+                </div>
+
+                <p style="font-size: small; font-style: italic;" class="mt-3">Note: For some of the options, you can
+                    choose multiple of them by holding "Ctrl" on Windows or "Control" on Mac</p>
+                <button type="submit" class="btn btn-danger mb-3" id="submit-button">Finish setup</button>
+            </form>
         </div>
     </div>
 
-    <br>
+    <!-- <div class="status-container">
+        <p class="text-center text-white mt-3">Status: Successfully set up profile for Vincent!</p>
+    </div> -->
+
+
+
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
-    <script type="module" src="modal.js"></script>
+    <script type="module" src="home.js"></script>
+    <script></script>
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
         crossorigin="anonymous"></script>
