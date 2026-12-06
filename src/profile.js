@@ -106,18 +106,25 @@ $(function() {
         console.log(arr);
 
         //not the best way of doing this I know...
-        if($("option:selected").text() === "In Progress") {
-            arr[selectedIndex].status["inProgress"] = true;
-            arr[selectedIndex].status["isCompleted"] = false;
-            arr[selectedIndex].status["started"] = false;
-        } else if ($("option:selected").text() === "Started") {
-            arr[selectedIndex].status["started"] = true;
-            arr[selectedIndex].status["inProgress"] = false;
-            arr[selectedIndex].status["isCompleted"] = false;
-        } else if ($("option:selected").text() === "Completed") {
-            arr[selectedIndex].status["started"] = false;
-            arr[selectedIndex].status["inProgress"] = false;
-            arr[selectedIndex].status["isCompleted"] = true;
+
+        switch($("option:selected").text()) {
+            case "In Progress":
+                arr[selectedIndex].status["inProgress"] = true;
+                arr[selectedIndex].status["isCompleted"] = false;
+                arr[selectedIndex].status["started"] = false;  
+                break;
+            case "Started":
+                arr[selectedIndex].status["started"] = true;
+                arr[selectedIndex].status["inProgress"] = false;
+                arr[selectedIndex].status["isCompleted"] = false;  
+                break;
+            case "Completed":
+                arr[selectedIndex].status["started"] = false;
+                arr[selectedIndex].status["inProgress"] = false;
+                arr[selectedIndex].status["isCompleted"] = true;
+                break;
+            default:
+                break;
         }
 
         localStorage.setItem("likedGames", JSON.stringify(arr));
