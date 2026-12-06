@@ -24,68 +24,77 @@
         <button class="btn bg-danger text-white" id="home-setup-button">Set up Profile</button>
     </div>
 
-    <div class="container mt-2" id="form">
+    <div class="status-container mt-3">
+        <p class="text-center text-white mt-3" id="status-text">Status</p>
+    </div>
+
+    <div class="container mt-2" id="form-container">
         <h1 class="mt-4 desc-text" style="font-size: 50px;">Let's set up your profile!</h1>
         <div class="home-form">
 
             <!-- form -->
-            <form style="width: 95%;">
+            <form id="form" style="width: 95%;" novalidate>
                 <div class="form-group">
                     <label for="exampleFormControlInput1">What is your name?</label>
-                    <input type="text" class="form-control" id="name" placeholder="Enter name here...">
+                    <input type="text" class="form-control" id="name" required minlength="2"
+                        placeholder="Enter name here...">
+                    <div class="invalid-feedback">Enter your name (at least 2 characters).</div>
                 </div>
 
                 <div class="form-group">
                     <label for="exampleFormControlInput1">What is your email address?</label>
-                    <input type="email" class="form-control" id="email" placeholder="Enter email address here...">
+                    <input type="email" class="form-control" id="email" placeholder="Enter email address here..."
+                        required>
+                    <div id="email-feedback" class="invalid-feedback">Enter an email address such as vincent@gmail.com.
+                    </div>
                 </div>
 
                 <div class="form-group">
-                    <label for="exampleFormControlSelect1">What platforms do you use? [Hold CTRL on Windows or "Command"
-                        on Mac to select multiple options]</label>
-                    <select name="Filers" multiple aria-placeholder="Filters" id="platform-select">
-                        <option value="4">PC/Windows</option>
-                        <option value="187">PS5</option>
-                        <option value="18">PS4</option>
-                        <option value="1">Xbox One</option>
-                        <option value="186">Xbox Series S/X</option>
-                        <option value="7">Nintendo Switch</option>
-                        <option value="3">iOS</option>
-                        <option value="21">Android</option>
-                        <option value="8">3DS</option>
-                        <option value="9">DS</option>
-                        <option value="13">DSi</option>
-                        <option value="5">MacOS</option>
-                        <option value="6">Linux</option>
-                        <option value="14">Xbox 360</option>
-                        <option value="80">Xbox</option>
-                        <option value="16">PS3</option>
-                        <option value="15">PS2</option>
-                        <option value="27">PS1</option>
-                        <option value="19">PS Vita</option>
-                        <option value="17">PSP</option>
-                        <option value="10">WiiU</option>
-                        <option value="11">Wii</option>w
-                        <option value="105">GameCube</option>
-                        <option value="83">N64</option>
-                        <option value="24">Game Boy Advance</option>
-                        <option value="43">Game Boy Color</option>
-                        <option value="26">Game Boy</option>
-                        <option value="79">SNES</option>
-                        <option value="49">NES</option>
-                    </select>
-                </div>
-
-                <div class="form-group">
-                    <label for="exampleFormControlSelect1">What genres do you like playing the most? [Hold CTRL on
-                        Windows or "Command"
-                        on Mac to select multiple options]</label>
+                    <label for="exampleFormControlSelect1">What platforms do you use to play games?</label>
                     <div class="dropdown">
-                        <select name="Filters" multiple aria-placeholder="Filters" id="genre-select">
+                        <select name="Filers" multiple aria-placeholder="Filters" id="platform-select" required min="1">
+                            <option value="4">PC/Windows</option>
+                            <option value="187">PS5</option>
+                            <option value="18">PS4</option>
+                            <option value="1">Xbox One</option>
+                            <option value="186">Xbox Series S/X</option>
+                            <option value="7">Nintendo Switch</option>
+                            <option value="3">iOS</option>
+                            <option value="21">Android</option>
+                            <option value="8">3DS</option>
+                            <option value="9">DS</option>
+                            <option value="13">DSi</option>
+                            <option value="5">MacOS</option>
+                            <option value="6">Linux</option>
+                            <option value="14">Xbox 360</option>
+                            <option value="80">Xbox</option>
+                            <option value="16">PS3</option>
+                            <option value="15">PS2</option>
+                            <option value="27">PS1</option>
+                            <option value="19">PS Vita</option>
+                            <option value="17">PSP</option>
+                            <option value="10">WiiU</option>
+                            <option value="11">Wii</option>w
+                            <option value="105">GameCube</option>
+                            <option value="83">N64</option>
+                            <option value="24">Game Boy Advance</option>
+                            <option value="43">Game Boy Color</option>
+                            <option value="26">Game Boy</option>
+                            <option value="79">SNES</option>
+                            <option value="49">NES</option>
+                        </select>
+                        <div class="invalid-feedback">Select 1 or more options.</div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="exampleFormControlSelect1">What genres do you like playing the most?</label>
+                    <div class="dropdown">
+                        <select name="Filters" multiple aria-placeholder="Filters" id="genre-select" required min="1">
                             <option value="4">Action</option>
                             <option value="51">Indie</option>
                             <option value="3"">Adventure</option>
-                            <option value=" 5">RPG</option>
+                            <option value="5">RPG</option>
                             <option value="10">Strategy</option>
                             <option value="2">Shooter</option>
                             <option value="40">Casual</option>
@@ -102,13 +111,14 @@
                             <option value="17">Card</option>
                             <option value="34">Educational</option>
                         </select>
+                        <div class="invalid-feedback">Select 1 or more options.</div>
                     </div>
                 </div>
 
                 <div class="form-group">
                     <label for="exampleFormControlSelect1">What stores do you use to get your games?</label>
                     <div class="dropdown">
-                        <select name="Filters" multiple aria-placeholder="Filters" id="store-select">
+                        <select name="Filters" multiple aria-placeholder="Filters" id="store-select" required min="1">
                             <option value="1">Steam</option>
                             <option value="3">PlayStation Store</option>
                             <option value="2"">Xbox Store</option>
@@ -120,6 +130,7 @@
                             <option value="9">Itch.io</option>
                             <option value="11">Epic Games</option>
                         </select>
+                        <div class="invalid-feedback">Select 1 or more options.</div>
                     </div>
                 </div>
 
@@ -129,11 +140,6 @@
             </form>
         </div>
     </div>
-
-    <br>
-    <!-- <div class="status-container">
-        <p class="text-center text-white mt-3">Status: Successfully set up profile for Vincent!</p>
-    </div> -->
 
     <script src="https://code.jquery.com/jquery-4.0.0.min.js"></script>
     <script type="module" src="home.js"></script>
