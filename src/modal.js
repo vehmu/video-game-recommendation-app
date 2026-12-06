@@ -140,3 +140,20 @@ export function changeModalInfo(button, currentGame) {
     
     $(".modal-body").append($("<div>").addClass("modal-text").text("ESRB Rating: " + esrbRatingText));
 }
+
+export function displayEditInfo(game, index) {
+    $("#game-title").text(game.name + ` (${game.releaseDate.substring(0, 4)})`);
+
+    //deals with setting the status. makes sure it sets the status for the game properly in the modald
+    const selectOptions = $("#game-status-options");
+    const status = game.status;
+    if(status.inProgress === true) {
+        selectOptions.val(0);
+    } else if (status.isCompleted === true) {
+        selectOptions.val(1);
+    } else if (status.started === true) {
+        selectOptions.val(2);
+    } else {
+        selectOptions.val(3);
+    }
+}

@@ -1,4 +1,6 @@
+import { displayEditInfo } from "./modal.js";
 $(function() {
+    let selectedIndex = 0;
     $.fx.off = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
     let likedGames = getLikedGames();
@@ -37,7 +39,7 @@ $(function() {
         let gameReleasedDate = "";
 
         //creates the card
-        const card = $("<div>").addClass("card border-0 w-100 vh-100 overflow-hidden");
+        const card = $("<div>").addClass("card border-0 w-100 vh-100 overflow-hidden").data("index", index);
 
         //gets the release year
         if (game.releaseDate) {
@@ -56,11 +58,15 @@ $(function() {
                 displayLikedGames();
             });
 
-        const trackGameButton = $("<button>").attr("type", "button")
-            .addClass("btn details-button")
-            .text("Remove from Library")
+        const trackGameButton = $("<button>").attr("type", "button").attr("data-bs-toggle", "modal").attr("data-bs-target", "#edit-modal")
+            .addClass("btn details-button").data("index", index)
+            .text("Track Game")
             .on("click", function() {
                 //pulls up modal for keeping track of stuff in the game.
+                const currentGame = getLikedGames()[index];
+                console.log(currentGame);
+                selectedIndex = index;
+                displayEditInfo(currentGame, index);
             });
 
         //button container
@@ -93,4 +99,28 @@ $(function() {
     }
 
     displayLikedGames();
+
+    $("#game-status-options").on("click", function() {
+        console.log(getLikedGames()[selectedIndex].status);
+        const arr = getLikedGames();
+        console.log(arr);
+
+        //not the best way of doing this I know...
+        if($("option:selected").text() === "In Progress") {
+            arr[selectedIndex].status["inProgress"] = true;
+            arr[selectedIndex].status["isCompleted"] = false;
+            arr[selectedIndex].status["started"] = false;
+        } else if ($("option:selected").text() === "Started") {
+            arr[selectedIndex].status["started"] = true;
+            arr[selectedIndex].status["inProgress"] = false;
+            arr[selectedIndex].status["isCompleted"] = false;
+        } else if ($("option:selected").text() === "Completed") {
+            arr[selectedIndex].status["started"] = false;
+            arr[selectedIndex].status["inProgress"] = false;
+            arr[selectedIndex].status["isCompleted"] = true;
+        }
+
+        localStorage.setItem("likedGames", JSON.stringify(arr));
+    });
+
 });
