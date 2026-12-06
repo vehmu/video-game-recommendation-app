@@ -23,10 +23,12 @@ $(function() {
             });
 
             if (likedGames.length === 0) {
-                $("#game-list").text("No liked games yet.");
+                $("<div>").addClass("text-center mt-5").text("No liked games in your library").appendTo("body");
+                //$("#game-list").text("No liked games yet.");
             }
         } else {
-            $("#game-list").text("Like a game for it to display here.");
+            $("<div>").addClass("text-center mt-5").text("Like a game for it to display here").appendTo("body");
+            //$("#game-list").text("Like a game for it to display here.");
         }
 
 

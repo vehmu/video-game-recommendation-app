@@ -162,6 +162,47 @@ $(function () {
         }  
     }
 
+    function createURL(query, platformFilter, genreFilter) {
+        let url = "";
+        //various if statements to update url to fetch
+        if(!(query === "")) {
+            url = API_URL + "key=" + API_KEY + "&search=" + query + "&page_size=40";
+            statusEl.text(`Searching for ${queryText}...`);
+        } 
+        
+        if (!(platformFilter === "")) {
+            url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter;
+            statusEl.text(`Searching for ${platformText} games...`);
+        } 
+
+        if(!(genreFilter === "")) {
+            url = API_URL + "key=" + API_KEY + "&genres=" + genreFilter;
+            statusEl.text(`Searching for ${genreText} games...`);
+        }
+
+        if (!(genreFilter === "") && !(platformFilter === "")) {
+            url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter + "&genres=" + genreFilter;
+            statusEl.text(`Searching for ${platformText} and ${genreText} games...`);
+        }
+        
+        if (!(query === "") && !(platformFilter === "")) {
+            url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter + "&search=" + query;
+            statusEl.text(`Searching for ${queryText} and ${platformText} games...`);
+        }
+
+        if (!(query === "") && !(genreFilter === "")) {
+            url = API_URL + "key=" + API_KEY + "&genres=" + genreFilter + "&search=" + query;
+            statusEl.text(`Searching for ${queryText} and ${genreText} games...`);
+        }
+
+        if((query === "") && (genreFilter === "") && (platformFilter === "")) {
+            statusEl.text(`Searching for default or preferences...`);
+        }
+
+        console.log(url);
+        return url;
+    }
+
     //gets all of the stores in a set to hardcode in later
     async function getStores() {
         try {
@@ -211,44 +252,14 @@ $(function () {
         
         if(isSearching == true) {
             //various if statements to update url to fetch
-            if(!(query === "")) {
-                url = API_URL + "key=" + API_KEY + "&search=" + query + "&page_size=40";
-                statusEl.text(`Searching for ${queryText}...`);
-            } 
-            
-            if (!(platformFilter === "")) {
-                url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter;
-                statusEl.text(`Searching for ${platformText} games...`);
-            } 
-    
-            if(!(genreFilter === "")) {
-                url = API_URL + "key=" + API_KEY + "&genres=" + genreFilter;
-                statusEl.text(`Searching for ${genreText} games...`);
-            }
-
-            if (!(genreFilter === "") && !(platformFilter === "")) {
-                url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter + "&genres=" + genreFilter;
-                statusEl.text(`Searching for ${platformText} and ${genreText} games...`);
-            }
-            
-            if (!(query === "") && !(platformFilter === "")) {
-                url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter + "&search=" + query;
-                statusEl.text(`Searching for ${queryText} and ${platformText} games...`);
-            }
-    
-            if (!(query === "") && !(genreFilter === "")) {
-                url = API_URL + "key=" + API_KEY + "&genres=" + genreFilter + "&search=" + query;
-                statusEl.text(`Searching for ${queryText} and ${genreText} games...`);
-            }
-    
-            if((query === "") && (genreFilter === "") && (platformFilter === "")) {
-                statusEl.text(`Searching for default or preferences...`);
-            }
-    
-            console.log(url);
+            url = createURL(query, platformFilter, genreFilter);
 
         } else {
-            url = JSON.parse(localStorage.getItem("profile")).query; //loads preferences 
+            if (JSON.parse(localStorage.getItem("profile"))) {
+                url = JSON.parse(localStorage.getItem("profile")).query; //loads preferences 
+            } else {
+                url = createURL(query, platformFilter, genreFilter);
+            }
         }
 
         //if the url; i.e. if the input box or filters are empty, then return
