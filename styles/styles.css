@@ -275,3 +275,16 @@ a:hover {
     border-radius: 10px;
     max-width: 1000px;
 }
+
+.status-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#status-text {
+    background-color: green;
+    padding: 1em;
+    width: 30%;
+    border-radius: 10px;
+}

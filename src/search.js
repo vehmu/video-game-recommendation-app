@@ -19,7 +19,8 @@ $(function () {
     let genreText = "";
     let platformText = "";
     let queryText = "";
-    
+    let isSearching = false;
+
     //elements
     const statusEl = $("#status-text");
     const gameListEL = $("#game-list");
@@ -175,47 +176,61 @@ $(function () {
     //fetches games from the API. sets the url based on what the user put down and then fetches it.
     //it searches the first 3 pages of results where it then prints the games that have a metacritic rating to the console (so far)
     async function getGames(query, genreFilter, platformFilter) {
+        statusEl.text("Loading games...");
         detailsButtonIndex = 0;
         
+        $("#search-btn").attr("disabled", true);
+        platformFilterEl.attr("disabled", true);
+        genreFilterEl.attr("disabled", true);
+
         let url = "";
         
-        //various if statements to update url to fetch
-        if(!(query === "")) {
-            url = API_URL + "key=" + API_KEY + "&search=" + query + "&page_size=40";
-            statusEl.text(`Searching for ${queryText}...`);
-        } 
-        
-        if (!(platformFilter === "")) {
-            url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter;
-            statusEl.text(`Searching for ${platformText} games...`);
-        } 
+        if(isSearching == true) {
+            //various if statements to update url to fetch
+            if(!(query === "")) {
+                url = API_URL + "key=" + API_KEY + "&search=" + query + "&page_size=40";
+                statusEl.text(`Searching for ${queryText}...`);
+            } 
+            
+            if (!(platformFilter === "")) {
+                url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter;
+                statusEl.text(`Searching for ${platformText} games...`);
+            } 
+    
+            if(!(genreFilter === "")) {
+                url = API_URL + "key=" + API_KEY + "&genres=" + genreFilter;
+                statusEl.text(`Searching for ${genreText} games...`);
+            }
 
-        if(!(genreFilter === "")) {
-            url = API_URL + "key=" + API_KEY + "&genres=" + genreFilter;
-            statusEl.text(`Searching for ${genreText} games...`);
-        }
-        
-        if (!(query === "") && !(platformFilter === "")) {
-            url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter + "&search=" + query;
-            statusEl.text(`Searching for ${queryText} and ${platformText} games...`);
-        }
+            if (!(genreFilter === "") && !(platformFilter === "")) {
+                url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter + "&genres=" + genreFilter;
+                statusEl.text(`Searching for ${platformText} and ${genreText} games...`);
+            }
+            
+            if (!(query === "") && !(platformFilter === "")) {
+                url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter + "&search=" + query;
+                statusEl.text(`Searching for ${queryText} and ${platformText} games...`);
+            }
+    
+            if (!(query === "") && !(genreFilter === "")) {
+                url = API_URL + "key=" + API_KEY + "&genres=" + genreFilter + "&search=" + query;
+                statusEl.text(`Searching for ${queryText} and ${genreText} games...`);
+            }
+    
+            if((query === "") && (genreFilter === "") && (platformFilter === "")) {
+                statusEl.text(`Searching for default or preferences...`);
+            }
+    
+            console.log(url);
 
-        if (!(query === "") && !(genreFilter === "")) {
-            url = API_URL + "key=" + API_KEY + "&genres=" + genreFilter + "&search=" + query;
-            statusEl.text(`Searching for ${queryText} and ${genreText} games...`);
-        }
-        
-        if (!(genreFilter === "") && !(platformFilter === "")) {
-            url = API_URL + "key=" + API_KEY + "&platforms=" + platformFilter + "&genres=" + genreFilter;
-        }
-
-        if((query === "") && (genreFilter === "") && (platformFilter === "")) {
-            statusEl.text(`Searching for default or preferences...`);
+        } else {
+            url = JSON.parse(localStorage.getItem("profile")).query; //loads preferences 
         }
 
         //if the url; i.e. if the input box or filters are empty, then return
         if (!url) {
             statusEl.text("Couldn't load games, none of the fields were filled out...");
+            enableButtons();
             return;
         }
 
@@ -254,6 +269,7 @@ $(function () {
         } catch (error) {
             console.log("Couldn't load full search query: Server responded with " + error.message);
             statusEl.text("Couldn't load full search query: Server responded with " + error.message + " error");
+            enableButtons();
             return;
         }
 
@@ -266,18 +282,13 @@ $(function () {
         }
 
         displayGames();
-
-        //reset these
-        genreText = "";
-        platformText = "";
-        platformFilter = "";
-        genreFilter = "";
-        query="";
-        queryText = "";
+        enableButtons();
     }
 
-    function getPlayerPreferences() {
-        
+    function enableButtons() {
+        $("#search-btn").attr("disabled", false);
+        platformFilterEl.attr("disabled", false);
+        genreFilterEl.attr("disabled", false);
     }
 
     $("#filter-btn").on("click", function() {
@@ -286,7 +297,7 @@ $(function () {
 
     $("#search-btn").on("click", function() {
         //get filters/and or search term to get query set up for searching
-        
+        statusEl.text("Loading games...");
         if(searchBar.val() === "") {
             query = "";
             console.log("No query in input box");
@@ -302,15 +313,18 @@ $(function () {
 
         gameListEL.empty().show();
         games = [];
-        statusEl.text("Loading games...");
-        $("#profile").hide();
-
-        //resets filter elements so user can select them again.
-        genreFilterEl.val("");
-        platformFilterEl.val("");
+        isSearching = true;
 
         //gets the games based on the query
         getGames(query, genreFilter, platformFilter);
+        searchBar.val("");
+        genreFilterEl.val("");
+        platformFilterEl.val("");
+
+        genreFilter = ""
+        platformFilter = "";
+        console.log(genreFilter + " " + platformFilter);
+        console.log(genreFilterEl.val() + " " + platformFilterEl.val());
         
     });
 
@@ -325,7 +339,7 @@ $(function () {
         genreText = $(this)[0].textContent;
     });
 
-    //loads pc games first, if player preferences haven't been set yet. if so, then search for what the user prefers.
+    //loads preferences. if no preferences are set, then load pc games by default.
     getGames("", "", "4");
-    getStores();
+    
 });

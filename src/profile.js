@@ -15,13 +15,19 @@ $(function() {
     function displayLikedGames() {
         $("#game-list").empty();
 
-        likedGames.forEach((game, index) => {
+        if(likedGames) {
+            likedGames.forEach((game, index) => {
             createProfileEl(game, index);
-        });
+            });
 
-        if (likedGames.length === 0) {
-            $("#game-list").text("No liked games yet.");
+            if (likedGames.length === 0) {
+                $("#game-list").text("No liked games yet.");
+            }
+        } else {
+            $("#game-list").text("Like a game for it to display here.");
         }
+
+
     }
 
     //these cards will be similar to the search ones but will have some differences,
