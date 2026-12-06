@@ -74,19 +74,43 @@ $(function () {
         .text(likedGames.some((g) => g.id === game.id) ? "Remove from Library" : "Add to Library")
         .on("click", () => {
 
-        let index = likedGames.findIndex((g) => g.id === game.id);
+            //creates new liked game object with necessary info
+            const likedGame = {
+                id: game.id,
+                backgroundImageURL: game.background_image,
+                name: game.name,
+                releaseDate: game.released,
+                platforms: game.platforms,
+                genres: game.genres,
+                stores: game.stores,
+                metacriticRating: game.metacritic,
+                overallRating: game.rating,
+                esrbRating: game.esrb_rating,
+                status: {
+                    isCompleted: false,
+                    started: false,
+                    inProgress: false
+                },
+                hoursPerWeek: 0,
+                notes: "",
+                personalRating: 0,
+                review: ""
+            }
 
-        if (index === -1) {
-            likedGames.push(game);
-            likeButton.text("Remove from Library");
-        } else {
-            likedGames.splice(index, 1);
-            likeButton.text("Add to Library");
-        }
+            console.log(likedGame);
+            let index = likedGames.findIndex((g) => g.id === game.id);
 
-        localStorage.setItem("likedGames", JSON.stringify(likedGames));
-        displayLikedGames();
-    });
+            if (index === -1) {
+                likedGames.push(likedGame);
+                likeButton.text("Remove from Library");
+            } else {
+                likedGames.splice(index, 1);
+                likeButton.text("Add to Library");
+            }
+
+            localStorage.setItem("likedGames", JSON.stringify(likedGames));
+            displayLikedGames();
+        });
 
         //uses data("index") to keep track of what game info to display in the modal that shows up once the details button is pressed.
         const detailsButton = $("<button>").attr("type", "button")

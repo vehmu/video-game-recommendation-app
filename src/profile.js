@@ -17,7 +17,7 @@ $(function() {
 
         if(likedGames) {
             likedGames.forEach((game, index) => {
-            createProfileEl(game, index);
+                createProfileEl(game, index);
             });
 
             if (likedGames.length === 0) {
@@ -33,15 +33,15 @@ $(function() {
     //these cards will be similar to the search ones but will have some differences,
     //and have a modal as well for notes, goals, achievement hunting, whatever...
     function createProfileEl(game, index) {
-        const bgImage = game.background_image;
+        const bgImage = game.backgroundImageURL;
         let gameReleasedDate = "";
 
         //creates the card
         const card = $("<div>").addClass("card border-0 w-100 vh-100 overflow-hidden");
 
         //gets the release year
-        if (game.released) {
-            gameReleasedDate = game.released.substring(0, 4);
+        if (game.releaseDate) {
+            gameReleasedDate = game.releaseDate.substring(0, 4);
         } else {
             gameReleasedDate = "No Released Date";
         }
@@ -56,13 +56,20 @@ $(function() {
                 displayLikedGames();
             });
 
+        const trackGameButton = $("<button>").attr("type", "button")
+            .addClass("btn details-button")
+            .text("Remove from Library")
+            .on("click", function() {
+                //pulls up modal for keeping track of stuff in the game.
+            });
+
         //button container
         const buttons = $("<div>")
             .addClass("d-flex gap-2 align-right position-absolute float-right justify-content-right buttons")
             .css("right", "0")
             .css("bottom", "0")
             .css("padding", "1.5em")
-            .append(removeButton);
+            .append(trackGameButton, removeButton);
 
         //creates the background image
         const bgLayer = $("<div>").addClass("bg-image")
