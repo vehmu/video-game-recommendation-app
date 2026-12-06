@@ -98,7 +98,7 @@ $(function() {
             .appendTo("#game-list").delay(index * 100).fadeIn();
     }
 
-    displayLikedGames();
+    displayLikedGames(); //displays liked games when page is loaded
 
     $("#game-status-options").on("click", function() {
         console.log(getLikedGames()[selectedIndex].status);
@@ -130,4 +130,47 @@ $(function() {
         localStorage.setItem("likedGames", JSON.stringify(arr));
     });
 
+    //probably not the most ideal thing with input for number checks, but it works.
+    $("#hour-input").on("input", function() {
+        console.log($(this).val());
+        const arr = getLikedGames();
+        const currHours = Number($(this).val());
+        if (currHours < 0 || currHours > 60)  {
+            $(this)[0].setCustomValidity("Rating must be between 0 and 60.");
+            $(".modal-body").find("#hour-feedback.invalid-feedback").fadeIn().delay(2000).fadeOut();
+            console.log($(this).val() + " is not valid");
+            return;
+        }
+        arr[selectedIndex].hoursPerWeek = Number($(this).val());
+        localStorage.setItem("likedGames", JSON.stringify(arr));
+        console.log("Changed hours completed box and updated local storage");
+    });
+
+    $("#notes-input").on("input", function() {
+        const arr = getLikedGames();
+        arr[selectedIndex].notes = $(this).val();
+        localStorage.setItem("likedGames", JSON.stringify(arr));
+        console.log("Input change in notes section");
+    });
+
+    $("#rating-input").on("input", function() {
+        const arr = getLikedGames();
+        const currRating = Number($(this).val());
+        if (currRating < 0 || currRating > 5) {
+            $(this)[0].setCustomValidity("Rating must be between 0 and 5.");
+            console.log($(".modal-body").find(".invalid-feedback"));
+            $(".modal-body").find("#rating-feedback.invalid-feedback").fadeIn().delay(2000).fadeOut();
+            console.log($(this).val() + " is not valid");
+            return;
+        }
+        arr[selectedIndex].personalRating = currRating;
+        localStorage.setItem("likedGames", JSON.stringify(arr));
+    });
+
+    $("#review-input").on("input", function() {
+        const arr = getLikedGames();
+        arr[selectedIndex].review = $(this).val();
+        localStorage.setItem("likedGames", JSON.stringify(arr));
+        console.log("Input change in review section");
+    });
 });

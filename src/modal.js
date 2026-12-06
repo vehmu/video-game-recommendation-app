@@ -156,4 +156,9 @@ export function displayEditInfo(game, index) {
     } else {
         selectOptions.val(3);
     }
+
+    $("#hour-input").val(game.hoursPerWeek);
+    $("#notes-input").val(game.notes);
+    $("#rating-input").val(game.personalRating);
+    $("#review-input").val(game.review);
 }
