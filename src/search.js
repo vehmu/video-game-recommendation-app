@@ -229,6 +229,11 @@ $(function () {
             statusEl.text(`Searching for ${queryText} and ${genreText} games...`);
         }
 
+        if (!(query === "") && !(genreFilter === "") && !(platformFilter === "")) {
+            url = API_URL + "key=" + API_KEY + "&genres=" + genreFilter + "&platforms=" + platformFilter + "&search=" + query;
+            statusEl.text(`Searching for ${queryText} and ${genreText} and ${platformText} games...`);
+        }
+
         if ((query === "") && (genreFilter === "") && (platformFilter === "")) {
             statusEl.text(`Searching for default or preferences...`);
         }
