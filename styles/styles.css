@@ -32,8 +32,18 @@
     src: url(./fonts/JetBrainsMono-Bold.otf);
 }
 
+@font-face {
+    font-family: Encode Sans;
+    src: url('./fonts/EncodeSansExpanded-Regular.ttf')
+}
+
+@font-face {
+    font-family: Montserrat;
+    src: url('./fonts/Montserrat-Regular.ttf')
+}
+
 * {
-    font-family: "JetBrains Mono";
+    font-family: "Montserrat";
     font-size: large;
     word-spacing: 1;
     color: var(--text-color);
@@ -42,6 +52,10 @@
 
 body {
     background-color: var(--main-bg-color);
+}
+
+.modal-content {
+    transform: scale(0.9);
 }
 
 .navbar {
@@ -287,4 +301,10 @@ a:hover {
     padding: 1em;
     width: 30%;
     border-radius: 10px;
+}
+
+#notes-input, #hour-input, #rating-input, #review-input, #game-status-options {
+    border-radius: 5px;
+    border-color: rgb(0, 0, 0);
+    border-width: 3px;
 }
